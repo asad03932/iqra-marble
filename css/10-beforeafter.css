@@ -1,0 +1,237 @@
+/* Beforeafter section */
+
+/* ---------- before / after: one real hall, same frame, new floor ---------- */
+.bx {
+  background: var(--iv);
+}
+.bx-head h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.bx-head .lede {
+  max-width: 44ch;
+}
+.bx-stage {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 max(5vw, 16px);
+}
+.bx-frame {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 50px 90px -60px rgba(16, 46, 40, 0.55),
+    0 0 0 1px rgba(16, 46, 40, 0.06);
+}
+.bx-ba {
+  position: relative;
+  height: clamp(420px, 72vh, 700px);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  background: var(--iv2);
+  cursor: ew-resize;
+}
+.bx-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 44% 92%;
+  pointer-events: none;
+  transform-origin: 44% 80%;
+}
+.bx-after {
+  clip-path: inset(0 0 0 var(--p));
+}
+.bx-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 34, 29, 0),
+    rgba(11, 34, 29, 0.22) 50%,
+    rgba(8, 26, 22, 0.55)
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+/* labels: the shared caption, set in ivory over the deep bottom gradient */
+.bx-lab {
+  position: absolute;
+  bottom: clamp(20px, 2.6vw, 36px);
+  z-index: 3;
+  color: var(--iv);
+  pointer-events: none;
+}
+.bx-lab .icap {
+  margin: 0;
+}
+.bx-lab .icap b {
+  font-size: clamp(22px, 1.9vw, 30px);
+}
+.bx-lab .icap small {
+  margin-left: 0;
+  opacity: 0.78;
+}
+.bx-lab-b {
+  left: clamp(20px, 2.6vw, 36px);
+  opacity: clamp(0, (var(--pv) - 10) / 18, 1);
+}
+.bx-lab-a {
+  right: clamp(20px, 2.6vw, 36px);
+  opacity: clamp(0, (90 - var(--pv)) / 18, 1);
+}
+.bx-lab-a .icap {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.bx-lab .icap::before {
+  background: var(--gold2);
+}
+.bx-ba:hover .bx-lab .icap::before,
+.bx-ba.is-drag .bx-lab .icap::before {
+  width: 52px;
+}
+/* divider + handle */
+.bx-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--p);
+  width: 1px;
+  margin-left: -0.5px;
+  background: rgba(248, 245, 239, 0.95);
+  z-index: 4;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 0.5px rgba(11, 34, 29, 0.12),
+    0 0 18px rgba(11, 34, 29, 0.28);
+}
+.bx-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--iv);
+  border: 1px solid rgba(248, 245, 239, 0.95);
+  background: rgba(11, 34, 29, 0.2);
+  box-shadow:
+    0 10px 30px -8px rgba(8, 26, 22, 0.45),
+    inset 0 0 0 4px rgba(248, 245, 239, 0);
+  transition:
+    scale 0.6s var(--pull),
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+.bx-knob svg {
+  width: 30px;
+  height: 12px;
+  transition: transform 0.6s var(--pull);
+}
+.bx-ba:hover .bx-knob {
+  scale: 1.08;
+}
+.bx-ba.is-drag .bx-knob {
+  scale: 0.9;
+  background: rgba(11, 34, 29, 0.34);
+  border-color: var(--gold2);
+}
+.bx-ba.is-drag .bx-knob svg {
+  transform: scaleX(1.25);
+}
+.bx-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 5;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+}
+.bx-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2px;
+  height: 100vh;
+}
+.bx-range::-moz-range-thumb {
+  width: 2px;
+  height: 100vh;
+  border: 0;
+}
+.bx-ba:has(.bx-range:focus-visible) .bx-knob {
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 10px 30px -8px rgba(8, 26, 22, 0.45);
+}
+/* quiet foot line */
+.bx-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 32px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 0 2px;
+}
+.bx-note,
+.bx-credit {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.bx-credit {
+  opacity: 0.75;
+}
+.bx-credit a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(92, 91, 85, 0.3);
+  transition:
+    border-color 0.4s,
+    color 0.4s;
+}
+.bx-credit a:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+@media (max-width: 700px) {
+  .bx-ba {
+    height: auto;
+    aspect-ratio: 4/5;
+  }
+  .bx-img {
+    object-position: 40% 100%;
+  }
+  .bx-knob {
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+  }
+  .bx-lab .icap {
+    gap: 10px;
+  }
+  .bx-lab .icap::before {
+    width: 18px;
+  }
+  .bx-lab .icap small {
+    display: none;
+  }
+  .bx-foot {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

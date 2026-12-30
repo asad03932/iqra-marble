@@ -1,0 +1,34 @@
+/* Shared image captions (gold hairline + italic title) */
+
+/* ---------- shared image caption: gold hairline + serif title + quiet detail (no pills, no boxes) ---------- */
+.icap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  color: inherit;
+  line-height: 1.15;
+}
+.icap::before {
+  content: '';
+  flex: none;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.7s var(--soft-ease);
+}
+.icap b {
+  font: italic 500 clamp(19px, 1.45vw, 23px) / 1.1 var(--serif);
+  letter-spacing: 0.005em;
+}
+.icap small {
+  font: 500 12px/1.3 var(--sans);
+  opacity: 0.62;
+  margin-left: auto;
+  white-space: nowrap;
+}
+figure:hover .icap::before,
+a:hover .icap::before,
+.is-on .icap::before {
+  width: 52px;
+}

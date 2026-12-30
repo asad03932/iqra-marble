@@ -1,0 +1,39 @@
+/* Reduced motion and low-end performance rules */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .big .word {
+    color: var(--ink);
+  }
+  .pen path {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- performance ---------- */
+section.off *,
+footer.off * {
+  animation-play-state: paused !important;
+}
+.lite .m-rot,
+.lite .m-orbit,
+.lite .pchips svg,
+.lite footer .geo,
+.lite .cue-l i {
+  animation: none;
+}
+.lite .nav.solid {
+  backdrop-filter: none;
+  background: var(--iv);
+}
+.lite .cring,
+.lite .cdot,
+.lite footer .geo-lit,
+.lite .inq-glow {
+  display: none;
+}

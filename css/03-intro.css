@@ -1,0 +1,128 @@
+/* Intro section */
+
+/* ---------- intro + image trio ---------- */
+.intro .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+}
+.big {
+  font: 400 clamp(30px, 3.5vw, 50px) / 1.2 var(--serif);
+  max-width: 15em;
+  text-wrap: pretty;
+}
+.big em {
+  font-style: italic;
+  color: var(--gold);
+}
+.big .word {
+  color: rgba(34, 34, 34, 0.14);
+}
+.trio {
+  position: relative;
+  aspect-ratio: 4/5.5;
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  perspective: 1000px;
+}
+.trio figure {
+  position: absolute;
+  margin: 0;
+}
+.trio figure.is-on {
+  z-index: 3;
+}
+/* .d carries the cursor depth offset; others dim while one is hovered */
+.trio .d {
+  transition:
+    opacity 0.8s var(--soft-ease),
+    scale 1s var(--soft-ease);
+}
+.trio.hov figure:not(.is-on) .d {
+  opacity: 0.4;
+  scale: 0.97;
+}
+.trio .m {
+  position: relative;
+}
+.trio .m::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 34px 60px -34px rgba(16, 46, 40, 0.5);
+  transition: opacity 1.6s var(--soft-ease);
+}
+.trio.anim figure:not(.in) .m::before {
+  opacity: 0;
+}
+.trio .k {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  transform: translateZ(0);
+}
+.trio img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: scale 1.4s var(--soft-ease);
+}
+.trio figure.is-on img {
+  scale: 1.06;
+}
+.trio .cut {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  border-top: 2px solid var(--gold);
+  background: linear-gradient(180deg, rgba(205, 180, 135, 0.34), rgba(205, 180, 135, 0) 70px);
+  opacity: 0;
+  pointer-events: none;
+}
+.trio .icap {
+  margin-top: 14px;
+}
+.trio .a {
+  left: 0;
+  top: 5%;
+  width: 51%;
+}
+.trio .a .m {
+  aspect-ratio: 0.64;
+  border-radius: 220px 220px 4px 4px;
+}
+.trio .b {
+  right: 0;
+  top: 0;
+  width: 43%;
+}
+.trio .b .m {
+  aspect-ratio: 0.8;
+  border-radius: 4px;
+}
+.trio .c {
+  right: 5%;
+  bottom: 0;
+  width: 49%;
+}
+.trio .c .m {
+  aspect-ratio: 0.92;
+  border-radius: 4px 4px 220px 220px;
+}
+@media (max-width: 860px) {
+  .intro .grid {
+    grid-template-columns: 1fr;
+  }
+  .trio {
+    justify-self: center;
+    max-width: 440px;
+  }
+}

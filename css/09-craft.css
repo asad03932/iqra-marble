@@ -1,0 +1,311 @@
+/* Craft section */
+
+/* ---------- craft: the making of a medallion, played on scroll ---------- */
+.craft {
+  position: relative;
+  background: var(--em2);
+  color: var(--iv);
+  isolation: isolate;
+}
+.cr-pin {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(96px, 11vw, 150px);
+}
+.cr-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.cr-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+.cr-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse 80% 90% at 30% 50%,
+      rgba(11, 34, 29, 0.2),
+      rgba(8, 26, 22, 0.75) 85%
+    ),
+    linear-gradient(180deg, var(--em2), rgba(11, 34, 29, 0) 16%, rgba(11, 34, 29, 0) 84%, var(--em2));
+}
+.cr-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.craft h2 {
+  font-size: clamp(46px, 5vw, 78px);
+  font-weight: 400;
+  line-height: 1;
+}
+.craft h2 em {
+  color: var(--gold2);
+}
+.cr-ch {
+  list-style: none;
+  margin: clamp(36px, 5vh, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 34px;
+}
+.cr-ch li {
+  position: relative;
+  padding-top: 22px;
+}
+.cr-ch li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 1px;
+  background: var(--gold);
+}
+.cr-ch h3 {
+  font: 400 clamp(28px, 2.5vw, 38px) / 1.1 var(--serif);
+  letter-spacing: 0;
+}
+.cr-ch p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #b9c6bf;
+  max-width: 34ch;
+}
+
+/* stage: light pool, hairline geometry, the object */
+.cr-stage {
+  position: relative;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+}
+.cr-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.cr-pool {
+  position: absolute;
+  left: -60vmax;
+  top: -60vmax;
+  width: 120vmax;
+  height: 120vmax;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(205, 180, 135, 0.2),
+    rgba(36, 86, 74, 0.36) 22%,
+    rgba(16, 46, 40, 0) 46%
+  );
+}
+.cr-geo {
+  position: absolute;
+  left: -75vmin;
+  top: -75vmin;
+  width: 150vmin;
+  height: 150vmin;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold2);
+  stroke-width: 0.8;
+  opacity: 0.22;
+}
+.cr-geo * {
+  vector-effect: non-scaling-stroke;
+}
+.cr-obj {
+  position: relative;
+  width: min(44vw, 67vh, 660px);
+  aspect-ratio: 1;
+  perspective: 1600px;
+}
+.cr-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+.cr-obj .icap {
+  position: absolute;
+  left: 8.7%;
+  right: 8.7%;
+  top: 95%;
+  margin: 0;
+  color: var(--iv);
+}
+.cr-obj .icap small {
+  opacity: 0.55;
+}
+
+/* finished state (no motion / no GSAP): only the set, polished medallion */
+.craft:not(.film) #crPockets,
+.craft:not(.film) #crRays,
+.craft:not(.film) #crDraw,
+.craft:not(.film) #crNums,
+.craft:not(.film) #crDim,
+.craft:not(.film) .cr-prog {
+  display: none;
+}
+.craft:not(.film) .cr-ch {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+}
+
+/* film mode: pinned stage, chapters share one slot */
+.craft.film {
+  height: 330vh;
+}
+.craft.film .cr-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+  display: grid;
+  align-items: center;
+}
+.craft.film .cr-ch {
+  gap: 0;
+}
+.craft.film .cr-ch li {
+  grid-area: 1/1;
+  visibility: hidden;
+}
+.craft.film .cr-ch li.on {
+  visibility: visible;
+}
+.cr-prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(22px, 4.2vh, 44px);
+}
+.cr-line {
+  position: relative;
+  height: 1px;
+  background: rgba(248, 245, 239, 0.14);
+}
+.cr-line i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.cr-prog ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.cr-prog li {
+  position: relative;
+  padding-top: 14px;
+  font: italic 400 19px/1.2 var(--serif);
+  color: rgba(248, 245, 239, 0.34);
+  transition: color 0.8s var(--soft-ease);
+}
+.cr-prog li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: rgba(248, 245, 239, 0.3);
+  transition: background 0.8s;
+}
+.cr-prog li.past {
+  color: rgba(205, 180, 135, 0.62);
+}
+.cr-prog li.on {
+  color: var(--iv);
+}
+.cr-prog li.on::before,
+.cr-prog li.past::before {
+  background: var(--gold2);
+}
+
+@media (max-width: 860px) {
+  .cr-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .craft h2 {
+    font-size: clamp(38px, 10.4vw, 52px);
+  }
+  .cr-obj {
+    width: min(100%, 460px);
+  }
+  .craft:not(.film) .cr-ch {
+    grid-template-columns: 1fr;
+  }
+  .craft.film .cr-pin {
+    align-items: stretch;
+  }
+  .craft.film .cr-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    height: 100%;
+    padding-top: 76px;
+    padding-bottom: 64px;
+  }
+  .craft.film .cr-copy {
+    display: contents;
+  }
+  .craft.film h2 {
+    order: 0;
+  }
+  .craft.film .cr-stage {
+    order: 1;
+    margin: 3vh 0 2.4vh;
+  }
+  .craft.film .cr-ch {
+    order: 2;
+    margin: 0;
+  }
+  .craft.film .cr-obj {
+    width: min(84vw, 40svh);
+  }
+  .craft.film .cr-obj .icap {
+    display: none;
+  }
+  .craft.film .cr-ch h3 {
+    font-size: 28px;
+  }
+  .craft.film .cr-ch li {
+    padding-top: 16px;
+  }
+  .craft.film .cr-ch p {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .cr-prog li {
+    font-size: 0;
+    padding-top: 0;
+  }
+  .cr-geo {
+    left: -62vmax;
+    top: -62vmax;
+    width: 124vmax;
+    height: 124vmax;
+  }
+}

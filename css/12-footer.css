@@ -1,0 +1,137 @@
+/* Footer section */
+
+/* ---------- footer ---------- */
+footer {
+  position: relative;
+  background: var(--em2);
+  color: #c5cfc9;
+  overflow: hidden;
+  padding: 100px 0 32px;
+}
+footer .geo {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.07;
+  color: var(--gold2);
+  animation: drift 90s linear infinite;
+}
+@keyframes drift {
+  to {
+    transform: translate(-120px, -120px);
+  }
+}
+/* the same pattern, brighter, shown only in a soft circle around the cursor */
+footer .geo-lit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s;
+  -webkit-mask-image: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 72%
+  );
+}
+footer .geo-lit .geo {
+  opacity: 0.42;
+}
+footer.lit .geo-lit {
+  opacity: 1;
+}
+footer .wrap {
+  position: relative;
+}
+.ft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+.ft h4 {
+  font: 600 14px var(--sans);
+  color: var(--iv);
+  margin: 0 0 16px;
+}
+.ft ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.ft a {
+  text-decoration: none;
+}
+.ft .logo {
+  color: var(--iv);
+  margin-bottom: 18px;
+}
+.ft p {
+  font-size: 14px;
+  max-width: 34ch;
+}
+.fbig {
+  font: 400 clamp(52px, 12vw, 180px) / 1.05 var(--serif);
+  color: var(--iv);
+  margin: 80px 0 28px;
+  white-space: nowrap;
+}
+.fbig em {
+  color: var(--gold);
+}
+.fbig .char {
+  display: inline-block;
+}
+.fb {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  font-size: 13px;
+}
+.fline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    rgba(205, 180, 135, 0.45) 35%,
+    rgba(248, 245, 239, 0.12) 100%
+  );
+  transform-origin: left center;
+}
+.totop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.totop svg {
+  width: 14px;
+  height: 14px;
+  transition: translate 0.5s var(--pull);
+}
+.totop:hover svg {
+  translate: 0 -4px;
+}
+@media (max-width: 760px) {
+  .ft {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ft > div:first-child {
+    grid-column: 1/-1;
+  }
+}

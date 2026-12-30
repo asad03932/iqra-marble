@@ -1,0 +1,263 @@
+/* Hero section */
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: radial-gradient(ellipse 60% 70% at 74% 50%, #17403a 0%, var(--em2) 62%);
+  color: var(--iv);
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding-top: 110px;
+  padding-bottom: 80px;
+}
+.hero h1 {
+  font-size: clamp(56px, 7.8vw, 118px);
+  font-weight: 400;
+  line-height: 1;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold2);
+}
+.hero .sub {
+  font-size: clamp(17px, 1.5vw, 19px);
+  color: #cbd5cf;
+  max-width: 40ch;
+  margin: 30px 0 42px;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* medallion: stacked layers so rotation, tilt and light run on the compositor */
+.med {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 620px);
+  justify-self: center;
+  margin: 0;
+  perspective: 1300px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.med:focus-visible {
+  outline: none;
+}
+.m-tilt {
+  position: absolute;
+  inset: 0;
+}
+.m-tilt > * {
+  position: absolute;
+}
+.m-shadow {
+  left: 10%;
+  right: 10%;
+  top: 62%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(2, 12, 10, 0.55), rgba(2, 12, 10, 0));
+}
+.m-glow {
+  inset: -5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(180, 150, 99, 0.22) 55%, rgba(180, 150, 99, 0));
+}
+.m-rot {
+  inset: 0;
+  animation: spin 160s linear infinite;
+  will-change: transform;
+}
+.m-rot svg,
+.m-ring,
+.m-orbit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.m-disc {
+  position: absolute;
+  left: 5.333%;
+  top: 5.333%;
+  width: 89.334%;
+  height: 89.334%;
+  max-width: none;
+  pointer-events: none;
+}
+.m-disc[hidden] {
+  display: none;
+}
+.m-rot svg {
+  position: relative;
+}
+.med.live .m-hit,
+.med.live #pieces path {
+  cursor: pointer;
+}
+.m-stone path.up {
+  stroke: #d9c08f;
+  stroke-width: 2.2px;
+  filter: brightness(1.1) drop-shadow(0 8px 9px rgba(2, 12, 10, 0.6));
+}
+.m-sheen {
+  inset: 5.333%;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 250, 240, 0.08),
+    inset 0 0 50px -10px rgba(2, 14, 11, 0.45);
+}
+.m-sheen i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84%;
+  height: 84%;
+  margin: -42% 0 0 -42%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 251, 242, 0.2),
+    rgba(255, 251, 242, 0.07) 38%,
+    rgba(255, 251, 242, 0.02) 66%,
+    rgba(255, 251, 242, 0)
+  );
+  transform: translate(-20%, -24%);
+  will-change: transform;
+}
+.m-sheen b {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 46%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 251, 242, 0),
+    rgba(255, 251, 242, 0.2) 50%,
+    rgba(255, 251, 242, 0)
+  );
+  transform: translateX(-120%) skewX(-12deg);
+  opacity: 0;
+}
+.m-ring,
+.m-orbit {
+  inset: 0;
+  pointer-events: none;
+}
+.m-orbit {
+  animation: spin 150s linear infinite reverse;
+}
+
+.med:focus-visible .m-ring .ring {
+  stroke: var(--gold2);
+  stroke-width: 2.4;
+}
+.m-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font: 500 13px var(--sans);
+  color: rgba(248, 245, 239, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+.m-hint svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+}
+.m-hint.on {
+  opacity: 1;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hero.off .m-rot,
+.hero.off .m-orbit,
+.hero.off .cue-l i {
+  animation-play-state: paused;
+}
+
+/* scroll cue: a fine line with light running down it */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  translate: -50% 0;
+  width: 44px;
+  height: 84px;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+}
+.cue-l {
+  position: relative;
+  width: 1px;
+  height: 64px;
+  overflow: hidden;
+  background: rgba(248, 245, 239, 0.18);
+  transition: background 0.4s;
+}
+.cue-l i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(rgba(205, 180, 135, 0), var(--gold2));
+  animation: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.cue:hover .cue-l {
+  background: rgba(248, 245, 239, 0.4);
+}
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(260%);
+  }
+}
+@media (max-width: 860px) {
+  .hero .wrap {
+    grid-template-columns: 1fr;
+  }
+  .med {
+    width: min(84vw, 420px);
+    order: -1;
+  }
+  .cue {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-hint {
+    display: none;
+  }
+}
